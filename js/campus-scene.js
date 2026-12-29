@@ -37,8 +37,8 @@ window.addEventListener('DOMContentLoaded', function () {
   controls.target.set(...STOPS[0].target);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
-  controls.maxPolarAngle = Math.PI * 0.485;
-  controls.minDistance = 10;
+  controls.maxPolarAngle = Math.PI * 0.435; // keep camera comfortably above ground & roofs
+  controls.minDistance = 24;               // prevent zooming inside trees or railway sleepers
   controls.maxDistance = 480;
   controls.update();
 
@@ -1265,9 +1265,10 @@ window.addEventListener('DOMContentLoaded', function () {
       slat.position.set(sx, 6.98, 0); slat.castShadow = true;
       g.add(slat);
     }
-    // Silver slatted metal gate leaves
-    const leafR = buildGateLeaf(4.5); leafR.position.set(2.3, 0, 0.2); g.add(leafR);
-    const leafL = buildGateLeaf(4.5); leafL.position.set(-4.6, 0, 0.2); leafL.rotation.y = -1.2;
+    // Silver slatted metal gate leaves — BOTH swung open symmetrically so entrance is never half-blocked!
+    const leafR = buildGateLeaf(4.5); leafR.position.set(4.6, 0, 0.2); leafR.rotation.y = 1.25;
+    leafR.children.forEach(ch => { ch.position.x -= 2.25; }); g.add(leafR);
+    const leafL = buildGateLeaf(4.5); leafL.position.set(-4.6, 0, 0.2); leafL.rotation.y = -1.25;
     leafL.children.forEach(ch => { ch.position.x += 2.25; }); g.add(leafL);
     // Colourful triangular flags & low green bushes lining approach
     const flagCols = [0xdc2626, 0x2563eb, 0xfacc15, 0x16a34a];
@@ -2590,14 +2591,24 @@ window.addEventListener('DOMContentLoaded', function () {
         g.add(ins);
       });
     });
-    // Overhead cables: gantry -> transformer bushings -> gantry, and out
+    // Overhead cables: gantry -> transformer bushings -> gantry, and anchored to physical steel utility poles
     [1, 5.5, 10].forEach(tx => {
       cable(tx, 7.9, -6.8, tx, 5.25, -0.7);
       cable(tx, 5.25, -0.7, tx, 7.9, 4.6);
     });
-    cable(1, 9.1, -6.8, -4, 10.5, -13);   // incoming line, north-west
-    cable(10, 9.1, -6.8, 15, 10.5, -13);  // incoming line, north-east
-    cable(5.5, 9.1, 4.6, 5.5, 10.2, 12);  // outgoing toward the railway side
+    const addSubPole = (px, pz, ph = 10.6) => {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, ph, 8), steelPS);
+      p.position.set(px, ph / 2, pz); p.castShadow = true;
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 0.65, 8), porcelainMat);
+      cap.position.set(px, ph + 0.15, pz);
+      g.add(p, cap);
+    };
+    addSubPole(-4, -13, 10.5);
+    addSubPole(15, -13, 10.5);
+    addSubPole(5.5, 12, 10.2);
+    cable(1, 9.1, -6.8, -4, 10.5, -13);   // incoming line, north-west pole
+    cable(10, 9.1, -6.8, 15, 10.5, -13);  // incoming line, north-east pole
+    cable(5.5, 9.1, 4.6, 5.5, 10.2, 12);  // outgoing line, south utility pole
     // Perimeter fence: posts, rails, mesh panels; gate gap on the south-west
     const meshMat = new THREE.MeshStandardMaterial({
       color: 0x9aa5ad, roughness: 0.5, metalness: 0.5, transparent: true, opacity: 0.3, side: THREE.DoubleSide
@@ -3449,11 +3460,23 @@ window.addEventListener('DOMContentLoaded', function () {
     railBar.position.set(0, 0.74, rz);
     railGroup.add(railBar);
   });
-  // Level crossing where the main drive crosses the tracks
-  const crossing = new THREE.Mesh(new THREE.BoxGeometry(10, 0.24, 7.8),
-    new THREE.MeshStandardMaterial({ color: 0x6b5a44, roughness: 0.9 }));
-  crossing.position.set(10, 0.56, 0);
+  // Smooth continuous level crossing connecting south asphalt road & north brick Gate-2 road seamlessly
+  const crossingMat = new THREE.MeshStandardMaterial({ color: 0x7c766d, roughness: 0.92, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const crossing = new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.22, 8.2), crossingMat);
+  crossing.position.set(10, 0.52, 0); crossing.receiveShadow = true;
   railGroup.add(crossing);
+  // Subtle sloped concrete approach ramps on BOTH sides (eliminates sharp step & grass gap)
+  const rampS = new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.16, 4.2), crossingMat);
+  rampS.position.set(10, 0.34, 5.8); rampS.rotation.x = 0.10; rampS.receiveShadow = true;
+  const rampN = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.16, 4.2), crossingMat);
+  rampN.position.set(10, 0.34, -5.8); rampN.rotation.x = -0.10; rampN.receiveShadow = true;
+  railGroup.add(rampS, rampN);
+  // Continuous yellow safety edge curbs across the crossing
+  [-4.4, 4.4].forEach(cxOff => {
+    const cEdge = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.16, 8.2), new THREE.MeshStandardMaterial({ color: 0xd9b84a, roughness: 0.78 }));
+    cEdge.position.set(10 + cxOff, 0.62, 0);
+    railGroup.add(cEdge);
+  });
   [[3.4, 5.4], [16.6, -5.4]].forEach(([cx2, cz2]) => {
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.16, 4.6, 8), metalMat);
     post.position.set(cx2, 2.3, cz2);
@@ -3794,7 +3817,7 @@ window.addEventListener('DOMContentLoaded', function () {
   // Tree line along the west edge by the curved bridge road (map)
   [[-110, 16], [-111, 34], [-110, 52], [-106, 68], [-96, 82], [-104, 8], [-84, 6]].forEach(([tx, tz]) => addMangoTree(tx, tz, 1.15));
   // Pond perimeter palms (kept clear of massive pond edges & avenues)
-  [[18.2, -87.5], [18.2, -102], [18.2, -116], [98.5, -84], [98.5, -108], [98.0, -74], [98.0, -121]].forEach(([tx, tz]) => addPalmTree(tx, tz, 1.0));
+  [[18.2, -87.5], [18.2, -102], [18.2, -124.5], [98.5, -84], [98.5, -108], [98.0, -74], [98.0, -121]].forEach(([tx, tz]) => addPalmTree(tx, tz, 1.0));
   // Gate avenue + east road shade trees
   [[2, 84], [18, 84], [2, 64], [18, 44], [2, 24]].forEach(([tx, tz]) => addMangoTree(tx, tz, 1.0)); // none in front of building 4 (user)
   [[44, 24], [48, 34]].forEach(([tx, tz]) => addMangoTree(tx, tz, 1.05)); // behind building 4, east side
@@ -4207,13 +4230,28 @@ window.addEventListener('DOMContentLoaded', function () {
     placeBtns.forEach((b, i) => b.classList.toggle('on', i === idx));
   }
 
+  // Responsive camera distance scaling for portrait/mobile screens so ALL 22 stops fit cleanly with margin
+  function getResponsivePos(basePos, baseTarget) {
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    if (aspect >= 1.0) return basePos.slice();
+    const scale = Math.min(2.05, Math.max(1.22, 1.05 / aspect));
+    const dx = basePos[0] - baseTarget[0];
+    const dy = basePos[1] - baseTarget[1];
+    const dz = basePos[2] - baseTarget[2];
+    return [
+      baseTarget[0] + dx * scale,
+      baseTarget[1] + Math.max(dy * (scale * 0.92), dy + 6),
+      baseTarget[2] + dz * scale
+    ];
+  }
   function goToStop(idx, fromAuto = false) {
     activeStop = idx;
     if (!fromAuto) tourTimer = 0;
     const s = STOPS[idx];
+    const rPos = getResponsivePos(s.pos, s.target);
     startPos.copy(camera.position);
     startTarget.copy(controls.target);
-    endPos.set(...s.pos);
+    endPos.set(...rPos);
     endTarget.set(...s.target);
     transStart = performance.now();
     isTransitioning = true;
@@ -4231,16 +4269,27 @@ window.addEventListener('DOMContentLoaded', function () {
     capEl.classList.toggle('empty', !tourPlaying);
   });
 
-  document.querySelectorAll('[data-light]').forEach((btn) => {
+  // Mutually exclusive weather & lighting modes (selecting one cleanly clears all others!)
+  const lightBtns = document.querySelectorAll('[data-light]');
+  lightBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       currentLight = btn.dataset.light;
-      document.querySelectorAll('[data-light]').forEach(b => b.classList.toggle('on', b === btn));
+      isRaining = false;
+      btnRain.classList.remove('on');
+      lightBtns.forEach(b => b.classList.toggle('on', b === btn));
       applyAtmosphere();
     });
   });
 
   btnRain.addEventListener('click', () => {
     isRaining = !isRaining;
+    if (isRaining) {
+      currentLight = 'day';
+      lightBtns.forEach(b => b.classList.remove('on'));
+    } else {
+      currentLight = 'day';
+      lightBtns.forEach(b => b.classList.toggle('on', b.dataset.light === 'day'));
+    }
     btnRain.classList.toggle('on', isRaining);
     applyAtmosphere();
   });
@@ -4808,6 +4857,26 @@ window.addEventListener('DOMContentLoaded', function () {
       }
     }
 
+    // Keep camera safely above ground & outside major buildings during orbit/tilt
+    if (!walkMode) {
+      if (camera.position.y < 3.6) camera.position.y = 3.6;
+      const keepOutBoxes = [
+        [14, -61, 88, -35, 16],     // Academic Building
+        [10, -146, 62, -128, 13],   // Computer Building
+        [25, 16, 44, 42, 16],       // Regional Office
+        [-74, 60, -6, 92, 13],      // Old Hall
+        [-17, -127, 5, -105, 10],   // Girls' Hostel
+        [88, -146, 120, -126, 19],  // Surma Chhatrabas
+        [120, -105, 143, -85, 8],   // Campus Jame Mosque
+        [90, -66, 107, -46, 7]      // Cycle Stand
+      ];
+      for (let i = 0; i < keepOutBoxes.length; i++) {
+        const [x1, z1, x2, z2, maxY] = keepOutBoxes[i];
+        if (camera.position.x > x1 && camera.position.x < x2 && camera.position.z > z1 && camera.position.z < z2 && camera.position.y < maxY) {
+          camera.position.y = maxY;
+        }
+      }
+    }
     controls.update();
     renderer.render(scene, camera);
     if (++frameCount % 5 === 0) drawMiniMap();
@@ -4816,6 +4885,17 @@ window.addEventListener('DOMContentLoaded', function () {
   // Boot immediately after first rendered frame (no artificial delay)
   let frameCount = 0;
   window.__SPI_READY__ = true;
+  // Auto-collapse mini-map on small mobile screens so it never crowds the header
+  if (isMobile && minimapWrap) {
+    minimapWrap.classList.add('hidden');
+    if (btnMap) btnMap.classList.remove('on');
+  }
+  // Apply responsive framing immediately on initial load for narrow mobile screens
+  if (window.innerWidth < window.innerHeight) {
+    const initPos = getResponsivePos(STOPS[0].pos, STOPS[0].target);
+    camera.position.set(...initPos);
+    controls.update();
+  }
   applyAtmosphere();
   updateCaptionAndInfo(0);
   drawMiniMap();
