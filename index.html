@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SPI Campus 3D — সিলেট সরকারি পলিটেকনিক ইনস্টিটিউট</title>
+  <meta name="description" content="সিলেট সরকারি পলিটেকনিক ইনস্টিটিউট (SPI)-এর আসল লেআউট ও অবকাঠামো অবলম্বনে নির্মিত ইন্টারঅ্যাক্টিভ ৩ডি ভার্চুয়াল ক্যাম্পাস ট্যুর। ১৯৫৫ সালে প্রতিষ্ঠিত, টেকনিক্যাল রোড, বরইকান্দি, সিলেট।" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239b3b2c'/%3E%3Cpath d='M12 46h40v6H12zM18 26h28v20H18zM14 26l18-12 18 12z' fill='%23f7efe6'/%3E%3Crect x='28' y='34' width='8' height='12' fill='%239b3b2c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" rel="stylesheet" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="loader">
+    <div class="loader-card">
+      <div class="loader-emblem">
+        <div class="loader-orbit"></div>
+        <div class="loader-orbit-2"></div>
+        <img src="logo-gate2.png" alt="SPI Logo" />
+      </div>
+      <div class="loader-badge">EST. 1955 · SYLHET</div>
+      <h2>সিলেট সরকারি পলিটেকনিক ইনস্টিটিউট</h2>
+      <p>ইন্টারঅ্যাক্টিভ ৩ডি ক্যাম্পাস লোড হচ্ছে...</p>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <div id="canvas-wrap">
+    <canvas id="scene" aria-label="সিলেট সরকারি পলিটেকনিক ইনস্টিটিউট ৩ডি ক্যাম্পাস দৃশ্য"></canvas>
+  </div>
+
+  <header id="top">
+    <div class="brand-mark"><img src="logo-gate2.png" alt="SPI Logo" /></div>
+    <div>
+      <h1>সিলেট সরকারি পলিটেকনিক ইনস্টিটিউট</h1>
+      <div class="sub">স্থাপিত ১৯৫৫ · টেকনিক্যাল রোড, বরইকান্দি, সিলেট</div>
+    </div>
+  </header>
+
+  <aside id="minimap-wrap" aria-label="ক্যাম্পাস মিনি-ম্যাপ">
+    <div class="mm-head">
+      <span>🗺️ ক্যাম্পাস ম্যাপ (উত্তর ↑)</span>
+      <span style="color:#ffd0c2">লাইভ</span>
+    </div>
+    <canvas id="minimap" width="210" height="148" title="যেকোনো ভবনে ক্লিক করে সেখানে যান"></canvas>
+    <div class="mm-coords">24.88420° N, 91.85805° E · উত্তর ↑</div>
+  </aside>
+
+  <section id="infoPanel" class="hidden" aria-label="ক্যাম্পাস তথ্য">
+    <div class="info-header">
+      <h2>ক্যাম্পাস ও অবকাঠামো তথ্য</h2>
+      <button class="close-btn" id="closeInfo" title="বন্ধ করুন">×</button>
+    </div>
+
+    <div class="spot-card" id="spotInfoCard">
+      <h3 id="spotInfoTitle">পুরো ক্যাম্পাস</h3>
+      <p id="spotInfoDesc">ফোর্ড ফাউন্ডেশনের সহায়তায় ১৯৫৫ সালে প্রতিষ্ঠিত এই ২০ একর ক্যাম্পাসটির স্থপতি ছিলেন মাজহারুল ইসলাম ও স্ট্যানলি টাইগারম্যান।</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box"><div class="lbl">প্রতিষ্ঠিত</div><div class="val">১৯৫৫ খ্রিস্টাব্দ</div></div>
+      <div class="stat-box"><div class="lbl">EIIN / কোড</div><div class="val">133690 / 61016</div></div>
+      <div class="stat-box"><div class="lbl">আয়তন</div><div class="val">~২০ একর (৮.১ হেক্টর)</div></div>
+      <div class="stat-box"><div class="lbl">শিক্ষার্থী</div><div class="val">~৫,৫৭২ জন</div></div>
+      <div class="stat-box"><div class="lbl">ক্লাস / ওয়ার্কশপ / ল্যাব</div><div class="val">১৮ / ১৬ / ১২টি</div></div>
+      <div class="stat-box"><div class="lbl">ছাত্রাবাস</div><div class="val">৩টি (২ ছেলে, ১ মেয়ে)</div></div>
+    </div>
+
+    <div class="info-sec-title">৭টি টেকনোলজি (১ম ও ২য় শিফট — ১,৩০০ আসন/পর্ব)</div>
+    <div class="dept-list">
+      <span class="dept-tag">সিভিল (গ্রুপ A, B, C)</span>
+      <span class="dept-tag">ইলেকট্রিক্যাল (A, B)</span>
+      <span class="dept-tag">মেকানিক্যাল (A, B)</span>
+      <span class="dept-tag">কম্পিউটার - CST (A, B)</span>
+      <span class="dept-tag">ইলেকট্রনিক্স (A, B)</span>
+      <span class="dept-tag">পাওয়ার টেকনোলজি</span>
+      <span class="dept-tag">ইলেকট্রোমেডিক্যাল (EMT)</span>
+      <span class="dept-tag">নন-টেক বিভাগ</span>
+    </div>
+
+    <div class="info-sec-title">অবস্থান ও যোগাযোগ</div>
+    <p class="info-desc">
+      টেকনিক্যাল রোড, বরইকান্দি, দক্ষিণ সুরমা, সিলেট।<br/>
+      সিলেট রেলওয়ে স্টেশন থেকে মাত্র ১ কিমি পশ্চিমে এবং কদমতলী বাস স্টেশন থেকে ১.৫ কিমি দূরে।<br/>
+      স্থপতি: <strong>মাজহারুল ইসলাম ও স্ট্যানলি টাইগারম্যান</strong>।<br/>
+      ওয়েবসাইট: <span style="color:#99ccff">sylhet.polytech.gov.bd</span>
+    </p>
+    <div class="info-sec-title">ম্যাপ অনুযায়ী লেআউট</div>
+    <p class="info-desc">আপনার নম্বর দেওয়া ম্যাপ অনুযায়ী: ১ মেইন গেট — পাশ দিয়ে টেকনিক্যাল রোড, সামনে গাছ ও দোকানপাট, তারপর সুরমা নদী। গেট থেকে ড্রাইভ উত্তরে: পশ্চিমে বাঁকানো রাস্তা, তার পূর্বে খোলা সবুজ মাঠ — উত্তর-পশ্চিম কোণে ছোট L-আকৃতির ভবন, দক্ষিণ-পশ্চিমে ২ পুরাতন হল, তার উত্তরে মাঠের মতো শুধু ঘাসের মাঠ; পূর্বে ৩ খেলার মাঠ। বাউন্ডারি চৌকো নয় — এলাকার আকার অনুযায়ী বাঁকানো ও কোণ-কাটা। বাড়তি ভবন বাদ। রাস্তার গা ঘেঁষে ছোট গেটসহ ৪ কারিগরি আঞ্চলিক কার্যালয় ভবন (ডান পাশে খেলার মাঠ), বাম পাশে লম্বা বড় ক্যান্টিন — বসার জায়গা রেললাইনের দিকে, ৫ রেললাইন — রেললাইনের উত্তরে পূর্ব দিকে পাওয়ার সাব-স্টেশন, রেললাইনের দক্ষিণে তার উল্টো পাশে কোনো ভবন নেই, খোলা ঘাস; রেললাইনের ওপর দিয়ে রাস্তা, তারপর ৬ গেট-২; গেট পেরিয়ে সোজা রাস্তা, ডান পাশে ৭ একাডেমিক ভবন, বাম পাশে শিক্ষকদের কোয়ার্টার ও পানির ট্যাংকি, পুকুরের দক্ষিণ-পশ্চিম কোণে মার্ক করা জায়গার ভিতরে, বিল্ডিং ও রাস্তা দুটো থেকেই ফাঁক রেখে নিজের চত্বরে শহিদ মিনার, তার পাশে ৮ পুকুর (আগের চেয়ে একটু বড় ও লম্বা)। একাডেমিক ভবনের সামনে দিয়ে রাস্তা, রাস্তার ওই মাথায় সাইকেল স্ট্যান্ড, রাস্তা দিয়ে বাম পাশে গেলে একটু সামনে মসজিদ; পুকুরের চারদিকে রাস্তা। পুকুরের উত্তরে আরো ডানদিকে সরানো ১০ কম্পিউটার ভবন, তার দক্ষিণে পুকুরের পশ্চিমে গার্লস হোস্টেল, কম্পিউটার ভবনের ওপারে ৯ বড় খেলার মাঠ, মসজিদের পাশে ১১ সুরমা ছাত্রাবাস। পশ্চিমে (বামে) বড় পানির ট্যাংকি, তার পাশের রাস্তা ধরে শিক্ষকদের কোয়ার্টার।</p>
+  </section>
+
+  <div id="walk-hint">WASD / তীর চিহ্ন বা নিচের প্যাড দিয়ে হাঁটুন · মাউস ঘুরিয়ে চারদিক দেখুন</div>
+
+  <div id="cap">
+    <div class="cap-title" id="capTitle">পুরো ক্যাম্পাস</div>
+    <div class="cap-sub" id="capSub">টেকনিক্যাল রোড, বরইকান্দি, সিলেট · ২০ একর সবুজ ক্যাম্পাস</div>
+  </div>
+
+  <button class="pill on" id="cine-exit">✕ ভিডিও ভিউ বন্ধ করুন</button>
+
+  <div id="pad" aria-label="হাঁটার নিয়ন্ত্রণ প্যাড">
+    <button class="up" data-k="w" title="সামনে">▲</button>
+    <button class="left" data-k="a" title="বামে ঘোরো">⟲</button>
+    <button class="down" data-k="s" title="পিছনে">▼</button>
+    <button class="right" data-k="d" title="ডানে ঘোরো">⟳</button>
+  </div>
+
+  <footer id="bar">
+    <div class="row" id="ctl">
+      <button class="pill on" id="btnTour">⏸ থামাও</button>
+      <button class="pill on" data-light="day">দিন</button>
+      <button class="pill" data-light="evening">সন্ধ্যা</button>
+      <button class="pill" data-light="night">রাত</button>
+      <button class="pill" data-light="cloudy">মেঘলা</button>
+      <button class="pill" id="btnRain">🌧️ বৃষ্টি</button>
+      <button class="pill" id="btnCine">🎬 শুধু ভিডিও ভিউ</button>
+      <button class="pill" id="btnWalk">🚶 হেঁটে দেখো</button>
+      <button class="pill on" id="btnMap">🗺️ ম্যাপ</button>
+      <button class="pill" id="btnInfo">ℹ️ তথ্য</button>
+      <button class="pill credit-btn" id="btnCredit" type="button">👨‍💻 নির্মাতা</button>
+      <div class="row-spacer"></div>
+      <a class="credit-pill" href="https://www.facebook.com/spi.govt.bd" target="_blank" rel="noopener">FB Page</a>
+      <a class="credit-pill" href="https://www.facebook.com/groups/spi.sylhet" target="_blank" rel="noopener">FB Group</a>
+    </div>
+    <div class="row" id="places"></div>
+  </footer>
+
+  <!-- Creator / Developer Credit Modal -->
+  <div id="creditModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="creditName">
+    <div class="credit-card">
+      <div class="credit-banner">
+        <button class="close-btn credit-close" id="closeCredit" type="button" title="Close">×</button>
+      </div>
+      <div class="credit-body">
+        <div class="credit-avatar-wrap">
+          <div class="credit-avatar">
+            <img src="creator.webp" alt="Naim Rahman" />
+          </div>
+          <span class="credit-verified" title="Creator">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.25 7.3a1 1 0 0 1-1.42 0l-3.25-3.27a1 1 0 1 1 1.418-1.41l2.54 2.556 6.542-6.584a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd"/></svg>
+          </span>
+        </div>
+        <div class="credit-role">Creator &amp; Developer</div>
+        <h2 id="creditName">Naim Rahman</h2>
+        <div class="credit-meta">
+          <span class="meta-chip">Electrical Technology · Session 2018–19 (SPI)</span>
+          <span class="meta-chip meta-diu">B.Sc. in EEE (Running) · DIU</span>
+        </div>
+        <div class="credit-divider"></div>
+        <p class="credit-bio">Designed and built this interactive 3D campus model of Sylhet Govt. Polytechnic Institute (SPI).</p>
+        <div class="credit-links">
+          <a class="cl-fb" href="https://www.facebook.com/nrnaim" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4z"/></svg>
+            Facebook
+          </a>
+          <a class="cl-gh" href="https://github.com/nrnaimx" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+            GitHub
+          </a>
+          <a class="cl-web" href="https://www.nrnaim.com" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Portfolio
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/three.bundle.js"></script>
+  <script src="js/stops-data.js"></script>
+  <script src="js/campus-scene.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('btnCredit');
+      const modal = document.getElementById('creditModal');
+      const close = document.getElementById('closeCredit');
+      if (!btn || !modal || !close) return;
+      btn.addEventListener('click', () => modal.classList.remove('hidden'));
+      close.addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.add('hidden'); });
+    })();
+  </script>
+  <script>
+    setTimeout(function () {
+      if (!window.__SPI_READY__) {
+        var el = document.getElementById('loader');
+        if (el) {
+          var p = el.querySelector('p');
+          if (p) p.textContent = '৩ডি দৃশ্য লোড হতে দেরি হচ্ছে। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।';
+        }
+      }
+    }, 8000);
+  </script>
+</body>
+</html>
