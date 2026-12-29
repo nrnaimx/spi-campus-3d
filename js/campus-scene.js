@@ -4312,15 +4312,20 @@ window.addEventListener('DOMContentLoaded', function () {
       isTransitioning = false;
       btnTour.textContent = '▶ ট্যুর চালাও';
       btnTour.classList.remove('on');
+      // Temporarily relax OrbitControls distance/polar clamps so walk camera NEVER snaps backwards or tilts!
+      controls.minDistance = 1;
+      controls.maxPolarAngle = Math.PI * 0.55;
       // Clear eye-level street view well inside Main Gate (past signboard!) facing north up the drive
       camera.position.set(10, 2.3, 76);
       walkYaw = Math.PI;
-      controls.target.set(10 + Math.sin(walkYaw) * 14, 2.1, 76 + Math.cos(walkYaw) * 14);
-      controls.update();
+      controls.target.set(10 + Math.sin(walkYaw) * 12, 2.1, 76 + Math.cos(walkYaw) * 12);
+      camera.lookAt(controls.target);
       capTitle.textContent = 'হাঁটার মোড (Street Level)';
-      capSub.textContent = 'ক্যাম্পাসের রাস্তায় ঘুরে দেখুন';
+      capSub.textContent = 'W/A/S/D বা নিচের তীর বাটন ব্যবহার করুন';
       capEl.classList.remove('empty');
     } else {
+      controls.minDistance = 24;
+      controls.maxPolarAngle = Math.PI * 0.435;
       goToStop(activeStop, false);
     }
   }
@@ -4877,7 +4882,11 @@ window.addEventListener('DOMContentLoaded', function () {
         }
       }
     }
-    controls.update();
+    if (walkMode) {
+      camera.lookAt(controls.target);
+    } else {
+      controls.update();
+    }
     renderer.render(scene, camera);
     if (++frameCount % 5 === 0) drawMiniMap();
   }
