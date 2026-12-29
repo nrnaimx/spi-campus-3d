@@ -388,14 +388,14 @@
     #cap {
       position: fixed;
       left: 50%;
-      bottom: calc(114px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      bottom: calc(134px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       transform: translateX(-50%);
-      z-index: 18;
+      z-index: 23;
       text-align: center;
       pointer-events: none;
-      padding: 8px 22px;
-      border-radius: 16px;
-      background: linear-gradient(180deg, rgba(16, 22, 31, 0.76) 0%, rgba(10, 14, 21, 0.82) 100%);
+      padding: 6px 18px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(16, 22, 31, 0.78) 0%, rgba(10, 14, 21, 0.86) 100%);
       border: 1px solid rgba(255,255,255,0.16);
       backdrop-filter: blur(18px) saturate(155%);
       -webkit-backdrop-filter: blur(18px) saturate(155%);
@@ -451,10 +451,9 @@
     #places.row {
       padding-top: 6px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
-      padding-left: 12px;
-      padding-right: 12px;
+      padding-left: 10px;
+      padding-right: 26px;
+      scroll-padding-inline: 18px;
     }
     .row::-webkit-scrollbar { height: 4px; }
     .row::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 99px; }
@@ -847,7 +846,7 @@
         flex-shrink: 0;
       }
       #cap {
-        bottom: calc(128px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        bottom: calc(140px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         padding: 5px 12px;
         border-radius: 12px;
         max-width: calc(100vw - 20px);

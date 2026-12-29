@@ -2093,7 +2093,7 @@ window.addEventListener('DOMContentLoaded', function () {
   mosque.add(mEntryDoor);
   const mSign = new THREE.Mesh(new THREE.PlaneGeometry(10.2, 1.15),
     new THREE.MeshBasicMaterial({ map: makeSignTexture('সিলেট পলিটেকনিক ইনস্টিটিউট জামে মসজিদ', '', '#0f766e', '#ffffff', 640, 76) }));
-  mSign.position.set(8.95, 4.35, 0); mSign.rotation.y = Math.PI / 2;
+  mSign.position.set(9.28, 4.18, 0); mSign.rotation.y = Math.PI / 2;
   mosque.add(mSign);
   // Corrugated lean-to verandas north & south
   [-1, 1].forEach(side => {
@@ -3817,7 +3817,7 @@ window.addEventListener('DOMContentLoaded', function () {
   // Tree line along the west edge by the curved bridge road (map)
   [[-110, 16], [-111, 34], [-110, 52], [-106, 68], [-96, 82], [-104, 8], [-84, 6]].forEach(([tx, tz]) => addMangoTree(tx, tz, 1.15));
   // Pond perimeter palms (kept clear of massive pond edges & avenues)
-  [[18.2, -87.5], [18.2, -102], [18.2, -124.5], [98.5, -84], [98.5, -108], [98.0, -74], [98.0, -121]].forEach(([tx, tz]) => addPalmTree(tx, tz, 1.0));
+  [[18.2, -87.5], [18.2, -102], [18.2, -124.5], [107.5, -84], [107.5, -108], [107.5, -74], [105.0, -121]].forEach(([tx, tz]) => addPalmTree(tx, tz, 1.0));
   // Gate avenue + east road shade trees
   [[2, 84], [18, 84], [2, 64], [18, 44], [2, 24]].forEach(([tx, tz]) => addMangoTree(tx, tz, 1.0)); // none in front of building 4 (user)
   [[44, 24], [48, 34]].forEach(([tx, tz]) => addMangoTree(tx, tz, 1.05)); // behind building 4, east side
@@ -4312,10 +4312,10 @@ window.addEventListener('DOMContentLoaded', function () {
       isTransitioning = false;
       btnTour.textContent = '▶ ট্যুর চালাও';
       btnTour.classList.remove('on');
-      // Eye level just inside the main gate (1), facing north up the drive
-      camera.position.set(10, 2.3, 88);
+      // Clear eye-level street view well inside Main Gate (past signboard!) facing north up the drive
+      camera.position.set(10, 2.3, 76);
       walkYaw = Math.PI;
-      controls.target.set(10 + Math.sin(walkYaw) * 12, 2.1, 88 + Math.cos(walkYaw) * 12);
+      controls.target.set(10 + Math.sin(walkYaw) * 14, 2.1, 76 + Math.cos(walkYaw) * 14);
       controls.update();
       capTitle.textContent = 'হাঁটার মোড (Street Level)';
       capSub.textContent = 'ক্যাম্পাসের রাস্তায় ঘুরে দেখুন';
