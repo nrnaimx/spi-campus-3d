@@ -1819,13 +1819,16 @@ window.addEventListener('DOMContentLoaded', function () {
       frame.castShadow = true;
       const face = new THREE.Mesh(new THREE.PlaneGeometry(signW, signH), new THREE.MeshBasicMaterial({ map: tex }));
       face.position.z = 0.16;
+      const faceBack = new THREE.Mesh(new THREE.PlaneGeometry(signW, signH), new THREE.MeshBasicMaterial({ map: tex }));
+      faceBack.position.z = -0.16;
+      faceBack.rotation.y = Math.PI;
       // Twin steel mounting posts anchored cleanly to the roof parapet
       [-signW * 0.32, signW * 0.32].forEach(px => {
         const leg = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.5, 0.24), metalMat);
         leg.position.set(px, -signH / 2 - 0.65, 0);
         signGroup.add(leg);
       });
-      signGroup.add(frame, face);
+      signGroup.add(frame, face, faceBack);
       // Raised cleanly ABOVE the parapet & forward of all vertical facade fins (ZERO clipping!)
       signGroup.position.set(0, 0.9 + totalH + 2.55, -d / 2 - 1.05);
       signGroup.rotation.y = Math.PI;
@@ -3794,13 +3797,14 @@ window.addEventListener('DOMContentLoaded', function () {
   // Dense tree cover (mango/jackfruit/coconut/betelnut) — scatter with
   // building/pond/playground/road exclusions, deterministic seed.
   const EXCL = [
-    [12, -58, 92, -16], [-48, -52, -32, -32], [14, -128, 104, -66], [70, -110, 146, -78], [3, -130, 17, -8],
-    [70, -60, 94, -40], [68, -25, 96, -5], [-50, -94, -10, -70], [-98, -86, -54, -26],
-    [-25, -130, 8, -102], [-98, -102, -24, -86], [14, 12, 96, 92], [-76, 16, -4, 60],
+    [11, -64, 91, -32], [-48, -52, -32, -32], [14, -128, 104, -66], [70, -110, 146, -78], [3, -130, 17, -8],
+    [88, -68, 110, -44], [68, -25, 96, -5], [-50, -94, -10, -70], [-98, -86, -54, -26],
+    [-22, -127, 9, -105], [-98, -102, -24, -86], [14, 12, 96, 92], [-76, 16, -4, 60],
     [-76, 58, -4, 96], [14, -2, 96, 26], [-114, 4, -78, 94], [-76, 4, -40, 34], [2, -18, 18, 98],
     [-135, -8, 120, 8], [-116, -202, 100, -194], [-140, 96, 140, 190], [-142, -90, -118, 205],
-    [-34, -196, 72, -136], [8, -128, 64, -102], [64, -136, 102, -110], [-92, -122, -52, -102], [-72, -54, -52, -34], [-14, -104, 74, -54],
-    [-36, -94, -7, -74], [-36, -60, -4, -42], [-22, 8, 2, 36], [106, -40, 136, -19] // keep new teachers' quarters, Vision Library & moved Power Sub-station clear of random trees
+    [-34, -196, 72, -136], [7, -148, 65, -124], [8, -128, 64, -102], [84, -149, 123, -122], [64, -136, 102, -110],
+    [-92, -122, -52, -102], [-72, -54, -52, -34], [-14, -104, 74, -54], [14, 14, 46, 44],
+    [-36, -94, -7, -74], [-36, -60, -4, -42], [-22, 8, 2, 36], [106, -40, 136, -19] // keep ALL buildings, doors & yards clear of random trees
   ];
   const inExcl = (x, z) => EXCL.some(([a, b, c, d]) => x > a && x < c && z > b && z < d);
   let treeSeed = 31;
@@ -3817,7 +3821,7 @@ window.addEventListener('DOMContentLoaded', function () {
   // Tree line along the west edge by the curved bridge road (map)
   [[-110, 16], [-111, 34], [-110, 52], [-106, 68], [-96, 82], [-104, 8], [-84, 6]].forEach(([tx, tz]) => addMangoTree(tx, tz, 1.15));
   // Pond perimeter palms (kept clear of massive pond edges & avenues)
-  [[18.2, -87.5], [18.2, -102], [18.2, -124.5], [107.5, -84], [107.5, -108], [107.5, -74], [105.0, -121]].forEach(([tx, tz]) => addPalmTree(tx, tz, 1.0));
+  [[18.2, -87.5], [18.2, -102], [107.5, -84], [107.5, -108], [107.5, -74], [105.0, -121]].forEach(([tx, tz]) => addPalmTree(tx, tz, 1.0));
   // Gate avenue + east road shade trees
   [[2, 84], [18, 84], [2, 64], [18, 44], [2, 24]].forEach(([tx, tz]) => addMangoTree(tx, tz, 1.0)); // none in front of building 4 (user)
   [[44, 24], [48, 34]].forEach(([tx, tz]) => addMangoTree(tx, tz, 1.05)); // behind building 4, east side
@@ -3826,7 +3830,7 @@ window.addEventListener('DOMContentLoaded', function () {
     if (tx > -2 && tx < 24) continue;
     if (tx > 14 && tx < 54) continue; // long canteen along the south side
     addMangoTree(tx, 8.5, 1.05);
-    if (tx + 6 < 68 || tx + 6 > 96) addMangoTree(tx + 6, -8.5, 0.95); // keep the power sub-station yard clear
+    if (tx + 6 < 104 || tx + 6 > 138) addMangoTree(tx + 6, -8.5, 0.95); // keep moved power sub-station yard clear
   }
   // Shade trees flanking the Computer Building (clear of the new wide concrete avenue!)
   // Shade trees kept cleanly clear of the Computer Building roof footprint!
