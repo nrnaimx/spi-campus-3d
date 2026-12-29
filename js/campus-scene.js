@@ -1824,13 +1824,13 @@ window.addEventListener('DOMContentLoaded', function () {
       faceBack.rotation.y = Math.PI;
       // Twin steel mounting posts anchored cleanly to the roof parapet
       [-signW * 0.32, signW * 0.32].forEach(px => {
-        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.5, 0.24), metalMat);
-        leg.position.set(px, -signH / 2 - 0.65, 0);
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.4, 0.24), metalMat);
+        leg.position.set(px, -signH / 2 - 1.1, 0);
         signGroup.add(leg);
       });
       signGroup.add(frame, face, faceBack);
-      // Raised cleanly ABOVE the parapet & forward of all vertical facade fins (ZERO clipping!)
-      signGroup.position.set(0, 0.9 + totalH + 2.55, -d / 2 - 1.05);
+      // Raised cleanly ABOVE all parapets, roof ridges & vertical facade fins (ZERO clipping!)
+      signGroup.position.set(0, 0.9 + totalH + 3.45, -d / 2 - 1.05);
       signGroup.rotation.y = Math.PI;
       g.add(signGroup);
     }
@@ -1902,7 +1902,7 @@ window.addEventListener('DOMContentLoaded', function () {
     new THREE.PlaneGeometry(10.6, 1.6),
     new THREE.MeshBasicMaterial({ map: makeSignTexture('১০ · কম্পিউটার ভবন', 'Computer Building · CST & EMT', '#1e3a5f', '#e0f2fe', 540, 92) })
   );
-  cstSign.position.set(0, 9.75, 7.66);
+  cstSign.position.set(0, 9.22, 7.92); // cleanly below & forward of concrete cornice overhang
   cst.add(cstSign);
 
   // Single entrance gate on the LEFT (west) side (local x = -17.5, south wall at local z = +7.5)
