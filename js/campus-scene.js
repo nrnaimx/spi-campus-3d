@@ -12,11 +12,17 @@ window.addEventListener('DOMContentLoaded', function () {
   // 2. THREE.JS SCENE, RENDERER & CAMERA SETUP
   // =========================================================================
   const canvas = document.getElementById('scene');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth <= 768;
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: !isMobile || window.devicePixelRatio < 2,
+    powerPreference: 'high-performance',
+    preserveDrawingBuffer: false
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = isMobile ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
 
@@ -24,7 +30,7 @@ window.addEventListener('DOMContentLoaded', function () {
   scene.background = new THREE.Color(0xcde2f2);
   scene.fog = new THREE.FogExp2(0xd4e5f0, 0.00285); // Seamless aerial horizon haze — hides ground edge completely!
 
-  const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 2.5, 2200);
+  const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, isMobile ? 3.5 : 2.5, 2200);
   camera.position.set(...STOPS[0].pos);
 
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -4709,6 +4715,19 @@ window.addEventListener('DOMContentLoaded', function () {
     requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
+
+    // Dynamic near-plane keeps mobile GPU depth precision rock-solid (eliminates Z-fighting flicker!)
+    if (!walkMode) {
+      const camDist = camera.position.distanceTo(controls.target);
+      const targetNear = Math.max(isMobile ? 3.5 : 2.5, Math.min(28, camDist * (isMobile ? 0.065 : 0.03)));
+      if (Math.abs(camera.near - targetNear) > 0.35) {
+        camera.near = targetNear;
+        camera.updateProjectionMatrix();
+      }
+    } else if (camera.near !== 1.2) {
+      camera.near = 1.2;
+      camera.updateProjectionMatrix();
+    }
 
     // Gentle pond water ripple
     const pa = pondGeo.attributes.position.array;
